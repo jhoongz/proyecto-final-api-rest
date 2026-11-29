@@ -1,12 +1,10 @@
 import express from "express";
 
+import { login } from "../controllers/auth.controller.js";
+
 const router = express.Router();
 
 // User login
-router.post("/login", (req, res) => {
-    res.status(501).json({
-        message: "User login - Not implemented yet"
-    });
-});
+router.post("/login", login);
 
 export default router;

@@ -1,33 +1,24 @@
 import express from "express";
 
+import {
+    getProducts,
+    getProductById,
+    createProduct,
+    deleteProduct
+} from "../controllers/products.controller.js";
+
 const router = express.Router();
 
 // Get all products
-router.get("/", (req, res) => {
-    res.status(501).json({
-        message: "Get all products - Not implemented yet"
-    });
-});
+router.get("/", getProducts);
 
 // Get product by ID
-router.get("/:id", (req, res) => {
-    res.status(501).json({
-        message: "Get product by ID - Not implemented yet"
-    });
-});
+router.get("/:id", getProductById);
 
 // Create a new product
-router.post("/create", (req, res) => {
-    res.status(501).json({
-        message: "Create product - Not implemented yet"
-    });
-});
+router.post("/create", createProduct);
 
 // Delete product by ID
-router.delete("/:id", (req, res) => {
-    res.status(501).json({
-        message: "Delete product - Not implemented yet"
-    });
-});
+router.delete("/:id", deleteProduct);
 
 export default router;
