@@ -1,7 +1,11 @@
+
 import express from "express";
 import cors from "cors";
 import bodyParser from "body-parser";
 import dotenv from "dotenv";
+
+import productsRoutes from "./routes/products.routes.js";
+import authRoutes from "./routes/auth.routes.js";
 
 // Load environment variables
 dotenv.config();
@@ -15,6 +19,10 @@ const PORT = process.env.PORT || 3000;
 // Middlewares
 app.use(cors());
 app.use(bodyParser.json());
+
+// Routes
+app.use("/api/products", productsRoutes);
+app.use("/auth", authRoutes);
 
 // Test route
 app.get("/", (req, res) => {
