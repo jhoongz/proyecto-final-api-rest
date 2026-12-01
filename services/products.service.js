@@ -1,25 +1,33 @@
-const notImplemented = () => {
-    const error = new Error("Product service not implemented yet");
-    error.statusCode = 501;
-    throw error;
-};
+import * as Product from "../models/products.model.js";
 
-// Get all products
 export const getAllProducts = async () => {
-    return notImplemented();
-};
+    return await Product.getAll();
+    };
 
-// Get product by ID
-export const getProductById = async (id) => {
-    return notImplemented();
-};
+    export const getProductById = async (id) => {
+    const product = await Product.getById(id);
 
-// Create a new product
-export const createProduct = async (productData) => {
-    return notImplemented();
-};
+    if (!product) {
+        const error = new Error("Product not found");
+        error.statusCode = 404;
+        throw error;
+    }
 
-// Delete product by ID
-export const deleteProduct = async (id) => {
-    return notImplemented();
+    return product;
+    };
+
+    export const createProduct = async (product) => {
+    return await Product.create(product);
+    };
+
+    export const deleteProduct = async (id) => {
+    const deleted = await Product.remove(id);
+
+    if (!deleted) {
+        const error = new Error("Product not found");
+        error.statusCode = 404;
+        throw error;
+    }
+
+    return { message: "Product deleted successfully" };
 };
