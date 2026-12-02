@@ -1,5 +1,16 @@
 import * as productsService from "../services/products.service.js";
 
+// Handle controller errors
+const handleError = (res, error) => {
+    const statusCode = error.statusCode || 500;
+
+    res.status(statusCode).json({
+        error: statusCode >= 500
+            ? "Internal server error"
+            : error.message
+    });
+};
+
 // Get all products
 export const getProducts = async (req, res) => {
     try {
@@ -7,9 +18,7 @@ export const getProducts = async (req, res) => {
 
         res.status(200).json(products);
     } catch (error) {
-        res.status(error.statusCode || 500).json({
-            error: error.message
-        });
+        handleError(res, error);
     }
 };
 
@@ -20,9 +29,7 @@ export const getProductById = async (req, res) => {
 
         res.status(200).json(product);
     } catch (error) {
-        res.status(error.statusCode || 500).json({
-            error: error.message
-        });
+        handleError(res, error);
     }
 };
 
@@ -33,14 +40,11 @@ export const createProduct = async (req, res) => {
 
         res.status(201).json(product);
     } catch (error) {
-        res.status(error.statusCode || 500).json({
-            error: error.message
-        });
+        handleError(res, error);
     }
 };
 
-
- // Update product
+// Update product
 export const updateProduct = async (req, res) => {
     try {
         const product = await productsService.updateProduct(
@@ -50,12 +54,9 @@ export const updateProduct = async (req, res) => {
 
         res.status(200).json(product);
     } catch (error) {
-        res.status(error.statusCode || 500).json({
-            error: error.message
-        });
+        handleError(res, error);
     }
 };
-
 
 // Delete product by ID
 export const deleteProduct = async (req, res) => {
@@ -64,8 +65,6 @@ export const deleteProduct = async (req, res) => {
 
         res.status(200).json(result);
     } catch (error) {
-        res.status(error.statusCode || 500).json({
-            error: error.message
-        });
+        handleError(res, error);
     }
 };

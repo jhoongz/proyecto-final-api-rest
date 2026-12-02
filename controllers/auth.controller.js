@@ -9,8 +9,12 @@ export const login = async (req, res) => {
             token: token
         });
     } catch (error) {
-        res.status(error.statusCode || 500).json({
-            error: error.message
+        const statusCode = error.statusCode || 500;
+
+        res.status(statusCode).json({
+            error: statusCode >= 500
+                ? "Internal server error"
+                : error.message
         });
     }
 };

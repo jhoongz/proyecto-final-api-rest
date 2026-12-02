@@ -37,6 +37,30 @@ app.use((req, res) => {
     });
 });
 
+// Handle application errors
+app.use((err, req, res, next) => {
+    console.error(err);
+
+    // Handle invalid JSON
+    if (err.type === "entity.parse.failed") {
+        return res.status(400).json({
+            error: "Invalid JSON format"
+        });
+    }
+
+    // Handle oversized requests
+    if (err.type === "entity.too.large") {
+        return res.status(413).json({
+            error: "Request body is too large"
+        });
+    }
+
+    // Handle unexpected errors
+    res.status(500).json({
+        error: "Internal server error"
+    });
+});
+
 // Start server
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
