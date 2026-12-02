@@ -1,3 +1,4 @@
+
 import express from "express";
 
 import {
@@ -7,7 +8,12 @@ import {
     deleteProduct
 } from "../controllers/products.controller.js";
 
+import authMiddleware from "../middlewares/auth.middleware.js";
+
 const router = express.Router();
+
+// Protect all product routes
+router.use(authMiddleware);
 
 // Get all products
 router.get("/", getProducts);
