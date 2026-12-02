@@ -39,6 +39,24 @@ export const createProduct = async (req, res) => {
     }
 };
 
+
+ // Update product
+export const updateProduct = async (req, res) => {
+    try {
+        const product = await productsService.updateProduct(
+            req.params.id,
+            req.body
+        );
+
+        res.status(200).json(product);
+    } catch (error) {
+        res.status(error.statusCode || 500).json({
+            error: error.message
+        });
+    }
+};
+
+
 // Delete product by ID
 export const deleteProduct = async (req, res) => {
     try {

@@ -1,10 +1,10 @@
-
 import express from "express";
 
 import {
     getProducts,
     getProductById,
     createProduct,
+    updateProduct,
     deleteProduct
 } from "../controllers/products.controller.js";
 
@@ -23,6 +23,9 @@ router.get("/:id", getProductById);
 
 // Create a new product
 router.post("/create", createProduct);
+
+// Update product by ID
+router.put("/:id", updateProduct);
 
 // Delete product by ID
 router.delete("/:id", deleteProduct);

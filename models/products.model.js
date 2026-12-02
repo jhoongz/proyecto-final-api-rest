@@ -2,6 +2,7 @@ import db from "../config/firebase.js";
 
 const productsCollection = db.collection("products");
 
+// Get all products
 export const getAll = async () => {
     const snapshot = await productsCollection.get();
 
@@ -9,9 +10,10 @@ export const getAll = async () => {
         id: doc.id,
         ...doc.data(),
     }));
-    };
+};
 
-    export const getById = async (id) => {
+// Get product by ID
+export const getById = async (id) => {
     const doc = await productsCollection.doc(id).get();
 
     if (!doc.exists) {
@@ -22,9 +24,10 @@ export const getAll = async () => {
         id: doc.id,
         ...doc.data(),
     };
-    };
+};
 
-    export const create = async (product) => {
+// Create a new product
+export const create = async (product) => {
     const docRef = await productsCollection.add(product);
 
     const newDoc = await docRef.get();
@@ -33,9 +36,29 @@ export const getAll = async () => {
         id: newDoc.id,
         ...newDoc.data(),
     };
-    };
+};
 
-    export const remove = async (id) => {
+// Update an existing product
+export const update = async (id, product) => {
+    const docRef = productsCollection.doc(id);
+    const doc = await docRef.get();
+
+    if (!doc.exists) {
+        return null;
+    }
+
+    await docRef.update(product);
+
+    const updatedDoc = await docRef.get();
+
+    return {
+        id: updatedDoc.id,
+        ...updatedDoc.data(),
+    };
+};
+
+// Delete product by ID
+export const remove = async (id) => {
     const docRef = productsCollection.doc(id);
     const doc = await docRef.get();
 
